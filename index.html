@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOILET of CEO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&family=Itim&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, reflective notebook of an engineer-executive
+   IDEA: a bathroom tile wall above a pencil sketchbook — each book page is a sheet
+   PICTURE: the live book page itself, with a graphite sketch at its centre
+   COLOUR and TYPE: tile blue band, white paper, graphite ink, highlighter yellow; Kanit / Sarabun / Itim
+   LAYOUT: contents left, sheet right; editor left, live sheet right; stacks under 900px */
+:root{color-scheme:light dark;--page:light-dark(#5b2a86,#2b1240);--org:light-dark(#ee6a1f,#c4520f);--bg:light-dark(#ffffff,#1a1024);--ink:light-dark(#1d2129,#ece6f2);--mut:light-dark(#5e5668,#b3a6c2);--line:light-dark(#e2d9ea,#3a2652);--blue:light-dark(#5b2a86,#b98be0);--blue2:light-dark(#f2eaf9,#2c1a42);--hi:#ffe14d;--paper:#fdfdfb;--graph:#2b2e33;--warn:light-dark(#9a3b12,#ffb38a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.65 Sarabun,"Noto Sans Thai",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Kanit,Sarabun,sans-serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
+<filter id="rough2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+<pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="5" stroke="#4a4d52" stroke-width=".7" opacity=".55"/></pattern>
+</defs></svg>
+
+<style>
+.top{background:var(--org);color:#fff;padding:clamp(22px,3.5vw,44px) max(5vw,16px) 26px;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:44px 44px}
+.top-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:end}
+.brand h1{font-size:clamp(34px,5vw,52px);letter-spacing:.01em}
+.brand p{margin:6px 0 0;opacity:.88;max-width:58ch;font-family:Itim,Sarabun,sans-serif;font-size:17px}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:20px;max-width:560px}
+.tile{display:grid;place-items:center;aspect-ratio:1;background:#fff;color:#5b2a86;border-radius:6px;font:600 clamp(22px,3.4vw,34px)/1 Kanit,sans-serif;border:0;box-shadow:inset 0 -4px 0 #f6c9ad;transition:transform .15s}
+.tile small{display:block;font:400 10px/1.2 Sarabun,sans-serif;color:var(--mut);margin-top:3px}
+.tile.on{background:#5b2a86;color:#fff;box-shadow:inset 0 -4px 0 #3e1b5e}
+.tile:hover{transform:translateY(-2px)}
+.tile.sm{width:34px;height:34px;aspect-ratio:auto;font-size:19px;box-shadow:none;background:#5b2a86;color:#fff;border-radius:5px}
+.week{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:16px 18px}
+.week h3{font-size:16px;margin-bottom:10px}
+.wrow{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:15px;flex-wrap:wrap}
+.dots{display:flex;gap:5px}
+.dot{width:18px;height:18px;border-radius:4px;background:rgba(255,255,255,.18)}
+.dot.f{background:#5b2a86}
+.big{font:600 28px/1 Kanit,sans-serif}
+.mode{font-size:13px;opacity:.85;margin-top:8px}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--page);border-bottom:1px solid rgba(255,255,255,.15)}
+.tabs-in{max-width:1240px;margin:0 auto;display:flex;gap:4px;padding:8px max(5vw,16px) 8px}
+.tabs a{flex:none;padding:10px 16px;border-radius:8px;text-decoration:none;color:#fff;font-weight:600;white-space:nowrap}
+.tabs a[aria-current]{background:var(--org);color:#fff}
+main{max-width:1240px;margin:0 auto;padding:24px max(5vw,16px) 60px}
+.view{background:var(--bg);border-radius:14px;padding:clamp(16px,3vw,32px)}.view[hidden]{display:none}
+.btn{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:600}
+.btn.p{background:#5b2a86;border-color:#5b2a86;color:#fff}.btn.o{background:var(--org);border-color:var(--org);color:#fff}
+.btn.y{background:var(--hi);border-color:var(--hi);color:#1d2129}
+.btn.d{color:var(--warn)}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.note{font-size:13px;color:var(--mut)}
+@media(max-width:820px){.top-in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="top">
+ <div class="top-in">
+  <div class="brand">
+   <h1>TOILET of CEO</h1>
+   <p>“A space where innovation ideas are born, is in the mostly private moments” — สมุดเขียนหนังสือของ Kittanan Onsee (TKO)</p>
+   <div class="tiles" id="tiles"></div>
+  </div>
+  <div class="week" aria-live="polite">
+   <h3>จังหวะการเขียน</h3>
+   <div class="wrow"><span class="big" id="wkN">0</span><span>/ 2 หน้า สัปดาห์นี้</span><span class="dots" id="wkDots"></span></div>
+   <div class="wrow"><span>บันทึกประจำวัน</span><span class="dots" id="dayDots"></span><span id="dayN"></span></div>
+   <div class="wrow"><span>เขียนต่อเนื่อง</span><b id="streak">0 สัปดาห์</b><span>· ทั้งเล่ม</span><b id="total">0 หน้า</b></div>
+   <div class="mode" id="mode">กำลังเชื่อมต่อที่เก็บข้อมูล…</div>
+  </div>
+ </div>
+</header>
+<nav class="tabs"><div class="tabs-in scroll">
+ <a href="#book">หนังสือ</a><a href="#write">เขียนหน้าใหม่</a><a href="#journal">บันทึกประจำวัน</a><a href="#ideas">คลังหัวข้อ</a><a href="#guide">วิธีเขียนหนังสือ</a>
+</div></nav>
+
+<main>
+<style>
+.bookgrid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:start}
+.toc{border:1px solid var(--line);border-radius:10px;padding:14px;position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto}
+.toc h3{font-size:15px;margin:14px 0 6px;display:flex;gap:8px;align-items:center}
+.toc h3:first-child{margin-top:0}
+.toc button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:6px;min-height:40px;line-height:1.35}
+.toc button[aria-current]{background:var(--blue2);font-weight:600}
+.toc .st{font-size:12px;color:var(--mut)}
+.empty{border:2px dashed var(--line);border-radius:12px;padding:32px;text-align:center;color:var(--mut)}
+.sheet{background:var(--paper);color:var(--graph);border-radius:4px;box-shadow:0 1px 0 #e5e3dc,0 10px 30px rgba(20,30,50,.16);padding:clamp(20px,4vw,44px);max-width:720px;margin:0 auto;position:relative}
+.sh-top{display:flex;align-items:center;gap:10px;border-bottom:1px solid #e4e2dc;padding-bottom:12px}
+.sh-l{font-size:14px;line-height:1.35}
+.sh-l b{display:block;font-family:Kanit,sans-serif;font-weight:500}
+.sh-no{margin-left:auto;font:400 14px Itim,sans-serif;color:#6b6f76;white-space:nowrap}
+.sh-t{font-size:clamp(26px,3.4vw,36px);margin:18px 0 10px;color:#14161a}
+.sh-t mark{background:linear-gradient(transparent 55%,var(--hi) 55%);color:inherit}
+.sh-story{font-size:17px;line-height:1.8;margin:0;white-space:pre-line}
+.sh-fig{margin:22px auto 8px;text-align:center}
+.sk,.sh-fig img{width:min(100%,420px);aspect-ratio:4/3;display:block;margin:0 auto}
+.sh-fig img{object-fit:contain;filter:grayscale(1) contrast(1.05)}
+.sh-fig figcaption{font:400 15px Itim,sans-serif;color:#5d6168;margin-top:4px}
+.sk .pen{fill:none;stroke:#2f3236;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sk .p2{opacity:.32;stroke-width:1}
+.sk .h{fill:url(#hatch)}.sk .w{fill:#fff}.sk .ds{stroke-dasharray:3 6}
+.sh-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:18px}
+.sh-cols>div{border-top:2px solid #2b2e33;padding-top:10px}
+.sh-cols>div.warn{border-color:#c0561d}
+.sh-cols h3{font-size:16px;margin-bottom:6px}
+.sh-cols ul{margin:0;padding-left:20px;font-size:15px;line-height:1.6}
+.sh-cols li{margin:3px 0}
+.sh-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:10px;border-top:1px solid #e4e2dc;font-size:13px;color:#6b6f76}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:20px;background:#fff3b0;color:#5a4a00}
+.pager{display:flex;justify-content:space-between;gap:8px;max-width:720px;margin:16px auto 0;flex-wrap:wrap}
+@media(max-width:900px){.bookgrid{grid-template-columns:minmax(0,1fr)}.toc{position:static;max-height:none}}
+@media(max-width:560px){.sh-cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.cover{width:min(100%,600px);aspect-ratio:900/1280;margin:0 auto;container-type:inline-size;box-shadow:0 10px 30px rgba(20,30,50,.25);border-radius:4px;overflow:hidden;color:#fff;font-family:Sarabun,sans-serif;display:flex;flex-direction:column;align-items:center;padding:6.67cqw 7.1cqw 4.9cqw;background-color:#5b2a86;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(180deg,#ee6a1f 0%,#ee6a1f 70%,#5b2a86 70%,#5b2a86 100%);background-size:5.56cqw 5.56cqw,5.56cqw 5.56cqw,100% 100%}
+.cv-tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.33cqw;width:81.3cqw}
+.cv-tiles span{height:11.56cqw;border-radius:.9cqw;background:#fff;color:#5b2a86;display:grid;place-items:center;font:700 8.67cqw/1 Kanit,sans-serif;box-shadow:inset 0 -.67cqw 0 #f6c9ad}
+.cv-tiles span:last-child{background:#5b2a86;color:#fff;box-shadow:inset 0 -.67cqw 0 #3e1b5e}
+.cv-of{margin:1.1cqw 0 0;width:81.3cqw;text-align:right;font:700 7.1cqw/1.05 Kanit,sans-serif;letter-spacing:.02em;color:#fff}
+.cv-th{margin:1.56cqw 0 0;font:600 5.1cqw/1.2 Kanit,sans-serif}
+.cv-tag{margin:1.1cqw 0 0;font:600 2.67cqw/1.3 Sarabun,sans-serif;background:#5b2a86;padding:.78cqw 2.2cqw;border-radius:.45cqw}
+.cv-fig{margin-top:2.4cqw;width:52cqw;height:56.5cqw;overflow:visible}
+.cv-bot{margin-top:auto;height:37.8cqw;width:100%;padding-top:2.4cqw;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}
+.cv-q{margin:0;max-width:76cqw;font:italic 400 3.9cqw/1.45 Kanit,sans-serif}
+.cv-by{margin:0;font:400 2cqw/1.3 Sarabun,sans-serif;color:#e9dcf5}
+.cv-pen{margin:0;font:600 4.45cqw/1.15 Kanit,sans-serif;letter-spacing:.02em}
+.cv-cp{width:100%;border-top:1px solid rgba(255,255,255,.3);padding-top:1.33cqw;font:400 1.56cqw/1.45 Sarabun,sans-serif;color:#e9dcf5}
+.cv-cp p{margin:0}
+.cv-pic{margin-top:2.4cqw;width:60cqw;height:56.5cqw;object-fit:contain;filter:drop-shadow(.7cqw 1.1cqw .8cqw rgba(60,20,0,.4))}
+.cved[hidden]{display:none}.cved{max-width:720px;margin:20px auto 0;border-top:2px solid var(--line);padding-top:18px}
+.cved input[type=color]{padding:4px;height:48px}
+</style>
+<section class="view" id="v-book">
+ <div class="bookgrid">
+  <aside class="toc" id="toc" aria-label="สารบัญ"></aside>
+  <div>
+   <div id="reader"></div>
+   <div class="pager" id="pager"></div>
+   <form class="form cved" id="cved" hidden autocomplete="off">
+    <h3 style="font-size:22px">แก้ไขหน้าปก</h3>
+    <div class="two"><label>ข้อความใต้ตัว T<input id="cvOf" maxlength="30"></label><label>ชื่อภาษาไทย<input id="cvTh" maxlength="60"></label></div>
+    <label>คำโปรย (แถบสีม่วง)<input id="cvTag" maxlength="90"></label>
+    <label>คำคมในส่วนสีม่วง<textarea id="cvQ" rows="2" maxlength="200"></textarea></label>
+    <div class="two"><label>คำนำหน้านามปากกา<input id="cvBy" maxlength="30"></label><label>นามปากกา<input id="cvPen" maxlength="40"></label></div>
+    <label>ลิขสิทธิ์ บรรทัด 1<input id="cvCp1" maxlength="140"></label>
+    <label>ลิขสิทธิ์ บรรทัด 2<input id="cvCp2" maxlength="180"></label>
+    <div class="two"><label>สีพื้นด้านบน (70%)<input type="color" id="cvC1"></label><label>สีพื้นด้านล่าง (30%)<input type="color" id="cvC2"></label></div>
+    <div><div style="font-weight:600;margin-bottom:6px">ภาพกลางปก</div>
+     <div class="row"><label class="btn" style="display:inline-flex;align-items:center;cursor:pointer">อัปโหลดภาพของคุณเอง<input type="file" id="cvImg" accept="image/*" hidden></label><button type="button" class="btn" id="cvImgReset">ใช้ภาพวาดเดิม</button></div>
+     <div class="hint" id="cvImgMsg">ภาพ PNG พื้นโปร่งใสจะดูกลืนกับพื้นปกที่สุด</div></div>
+    <div class="row"><button type="submit" class="btn p">บันทึกหน้าปก</button><button type="button" class="btn" id="cvCancel">ยกเลิก</button><button type="button" class="btn d" id="cvDefault">คืนค่าเริ่มต้น</button><span class="hint" id="cvMsg" aria-live="polite"></span></div>
+   </form>
+  </div>
+ </div>
+</section>
+
+<style>
+.editgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.form{display:grid;gap:14px}
+.form label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.form label span.h{font-weight:400;font-size:13px;color:var(--mut)}
+.form input,.form select,.form textarea{font-size:16px;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-weight:400}
+.form textarea{resize:vertical;line-height:1.6}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.raw{background:var(--blue2);border-radius:10px;padding:14px;display:grid;gap:8px}
+.skpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.skpick button{border:2px solid var(--line);background:var(--paper);border-radius:8px;padding:4px;color:#333;font-size:12px;line-height:1.2}
+.skpick button[aria-pressed=true]{border-color:var(--blue);box-shadow:0 0 0 2px var(--hi)}
+.skpick .sk{width:100%}
+.hint{font-size:13px;color:var(--mut);font-weight:400}
+.hint.bad{color:var(--warn)}
+.sticky{position:sticky;top:76px}
+.ai{border:1px dashed var(--blue);border-radius:10px;padding:12px;display:grid;gap:8px}
+.ai[hidden]{display:none}
+@media(max-width:900px){.editgrid{grid-template-columns:minmax(0,1fr)}.sticky{position:static}}
+@media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="v-write" hidden>
+ <div class="editgrid">
+  <form class="form" id="ed" autocomplete="off">
+   <h2 id="edTitle" style="font-size:28px">เขียนหน้าใหม่</h2>
+   <div class="raw">
+    <label>วัตถุดิบ: เล่าเหตุการณ์จริงสั้น ๆ<span class="h">เขียนแบบพูดคุย ไม่ต้องสวย — ใช้ให้ Claude ช่วยเรียบเรียงเป็นหน้าหนังสือได้</span>
+     <textarea id="fRaw" rows="4" placeholder="เช่น วันนี้ช่างกะดึกโทรมาแจ้งว่าชิลเลอร์ตัวที่ 2 เสียงดังผิดปกติ…"></textarea></label>
+    <div class="row"><select id="fromNote" aria-label="ดึงจากบันทึกประจำวัน" class="btn" style="max-width:100%"></select>
+     <button type="button" class="btn y" id="aiDraft" hidden>ให้ Claude ช่วยเรียบเรียง</button></div>
+    <div class="hint" id="aiMsg"></div>
+   </div>
+   <div class="two">
+    <label>สอดคล้องกับอักษร<select id="fLetter"></select></label>
+    <label>เชื่อมกับ webapp (มิติ)<select id="fDim"></select></label>
+   </div>
+   <div class="hint" id="dimHint"></div>
+   <label>ชื่อเรื่อง<input id="fTitle" maxlength="90" placeholder="ชื่อสั้น จำง่าย"></label>
+   <label>บทความสั้น 3–5 บรรทัด<span class="h">ขึ้นบรรทัดใหม่ = 1 บรรทัดในหนังสือ</span>
+    <textarea id="fStory" rows="6"></textarea><span class="hint" id="storyHint"></span></label>
+   <div>
+    <div style="font-weight:600;margin-bottom:6px">ภาพวาดดินสอกลางหน้า</div>
+    <div class="skpick" id="skpick"></div>
+    <div class="row" style="margin-top:8px">
+     <label class="btn" style="display:inline-flex;align-items:center">อัปโหลดภาพวาดของคุณเอง<input type="file" id="fImg" accept="image/*" hidden></label>
+     <button type="button" class="btn" id="aiSketch" hidden>ให้ Claude วาดภาพจากเรื่องนี้</button>
+    </div>
+    <div class="hint" id="skMsg"></div>
+   </div>
+   <label>คำบรรยายใต้ภาพ<input id="fCap" maxlength="90"></label>
+   <label>ข้อคิดและการนำไปใช้จริง<span class="h">1 บรรทัด = 1 ข้อ · ขึ้นต้นด้วยคำกริยา ทำได้พรุ่งนี้</span><textarea id="fIns" rows="4"></textarea></label>
+   <label>ข้อระวังในการนำไปใช้<span class="h">1 บรรทัด = 1 ข้อ</span><textarea id="fCau" rows="3"></textarea></label>
+   <label>สถานะ<select id="fStatus"><option value="draft">ฉบับร่าง</option><option value="done">เสร็จแล้ว</option></select></label>
+   <div class="row">
+    <button type="submit" class="btn p">บันทึกหน้า</button>
+    <button type="button" class="btn" id="edNew">เริ่มหน้าใหม่</button>
+    <button type="button" class="btn d" id="edDel" hidden>ลบหน้านี้</button>
+    <span class="hint" id="saveMsg" aria-live="polite"></span>
+   </div>
+  </form>
+  <div class="sticky"><div class="note" style="margin-bottom:8px">ตัวอย่างหน้าหนังสือ (อัปเดตทันที)</div><div id="preview"></div></div>
+ </div>
+</section>
+
+<style>
+.jgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;align-items:start}
+.jlist{display:grid;gap:10px}
+.jcard{border:1px solid var(--line);border-radius:10px;padding:14px}
+.jcard time{font:400 15px Itim,sans-serif;color:var(--mut)}
+.jcard p{margin:4px 0 10px;white-space:pre-line}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin:6px 0 10px}
+.thumbs:empty{display:none}
+.th{position:relative;border:0;padding:0;background:none;border-radius:8px;overflow:hidden}
+.th img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border:1px solid var(--line);border-radius:8px}
+.th .x{position:absolute;top:4px;right:4px;min-height:28px;padding:2px 8px;border-radius:6px;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:13px}
+.lb{position:fixed;inset:0;background:rgba(20,8,30,.88);display:grid;place-items:center;z-index:30;padding:16px}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:calc(100vh - 110px);border-radius:6px;background:#fff}
+.lb .row{justify-content:center;margin-top:10px}
+@media(max-width:820px){.jgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="v-journal" hidden>
+ <div class="jgrid">
+  <form class="form" id="jf">
+   <h2 style="font-size:28px">บันทึกประจำวัน</h2>
+   <p class="note" style="margin:0">ทุกวัน 5 นาที: จดเหตุการณ์ คำพูด หรือบทเรียนที่เจอวันนี้ ยังไม่ต้องเป็นหนังสือ — ปลายสัปดาห์ค่อยเลือกเรื่องที่ดีที่สุดมาเกลาเป็นหน้า</p>
+   <label>วันนี้เจออะไร<textarea id="jText" rows="6" placeholder="เหตุการณ์ · ใครพูดอะไร · ผมทำอะไร · ผลเป็นอย่างไร · ได้เรียนรู้อะไร"></textarea></label>
+   <div><div class="row"><label class="btn" style="display:inline-flex;align-items:center;cursor:pointer">แนบรูป / ถ่ายภาพ<input type="file" id="jImg" accept="image/*" multiple hidden></label><span class="hint">ภาพข้อความ หรือหน้าสมุดที่เขียนด้วยมือ สูงสุด 6 รูปต่อบันทึก</span></div>
+   <div class="thumbs" id="jThumbs"></div></div>
+   <label>เกี่ยวกับอักษร (ถ้ารู้แล้ว)<select id="jLetter"></select></label>
+   <div class="row"><button class="btn p" type="submit">บันทึก</button><span class="hint" id="jMsg" aria-live="polite"></span></div>
+  </form>
+  <div><h3 style="margin-bottom:10px">บันทึกที่ผ่านมา</h3><div class="jlist" id="jlist"></div></div>
+ </div>
+</section>
+
+<style>
+.ifilter{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 16px}
+.ifilter button{min-height:40px;padding:6px 14px;border-radius:20px;border:1px solid var(--line);background:var(--bg)}
+.ifilter button[aria-pressed=true]{background:#5b2a86;border-color:#5b2a86;color:#fff}
+.igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.icard{border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:6px;align-content:start}
+.icard .a{font-size:13px;color:var(--mut)}
+.icard h4{margin:0;font:500 17px/1.3 Kanit,sans-serif}
+.icard p{margin:0;font-size:15px}
+.icard.done{opacity:.6}
+</style>
+<section class="view" id="v-ideas" hidden>
+ <h2 style="font-size:28px">คลังหัวข้อ: อักษร × มิติใน webapp</h2>
+ <p class="note" style="margin:6px 0 0">หัวข้อมาจากการจับคู่อักษร TOILET กับ 5 มิติ และ 6 ระดับความคิด ใน webapp เดิม — 66 หัวข้อ พอสำหรับเขียนเกินหนึ่งปี กดหัวข้อเพื่อเริ่มเขียน</p>
+ <div class="ifilter" id="ifilter"></div>
+ <div class="row" style="margin-bottom:14px"><button class="btn y" id="rand">สุ่มหัวข้อที่ยังไม่ได้เขียน</button></div>
+ <div class="igrid" id="igrid"></div>
+</section>
+
+<style>
+.guide{max-width:780px}
+.guide h2{font-size:30px;margin-bottom:6px}
+.guide h3{font-size:20px;margin:28px 0 8px}
+.guide ol,.guide ul{padding-left:22px}
+.guide li{margin:6px 0}
+.plan{border-collapse:collapse;width:100%;margin-top:8px}
+.plan th,.plan td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.plan td:last-child{text-align:right;white-space:nowrap}
+.callout{background:var(--blue2);border-radius:10px;padding:14px 16px;margin-top:12px}
+</style>
+<section class="view guide" id="v-guide" hidden>
+ <h2>วิธีเขียนหนังสือ TOILET of CEO ให้จบเล่ม</h2>
+ <p>เป้าหมาย 1–2 หน้าต่อสัปดาห์ ทำได้จริงถ้าแยก “เก็บวัตถุดิบ” ออกจาก “เกลาเป็นหน้า”</p>
+ <h3>1. ล็อกนิยามหลักก่อน แล้วใช้ webapp เป็นสนาม</h3>
+ <p>ไฟล์เดิมมีความหมาย TOILET สองชุด: ชุดบริหารคน (Transparency, Open-Door Ownership, Incentive, Listening, Empathy &amp; Engagement, Trusted &amp; Treasured) และชุดใน webapp (Technology, Operational, Integrity …) ให้ใช้ชุดบริหารคนเป็นแกนของเล่ม ส่วน 5 มิติใน webapp (Smart Building, Behavioral, Process, Academy, One Person Business) และ 6 ระดับความคิด คือ “สนามที่นำหลักไปใช้” ผู้อ่านจะไม่สับสน และแต่ละหน้าบอกได้ชัดว่าเป็นอักษรไหน ใช้ที่ไหน</p>
+ <h3>2. จังหวะประจำสัปดาห์</h3>
+ <ul>
+  <li><b>ทุกวัน 5 นาที</b> — จดในแท็บบันทึกประจำวัน: เกิดอะไร ใครพูดอะไร เราทำอะไร ผลเป็นอย่างไร</li>
+  <li><b>สัปดาห์ละ 1–2 ครั้ง 45 นาที</b> (เวลาเดิมทุกสัปดาห์ เช่น เสาร์เช้า) — เลือกบันทึกที่ดีที่สุด แล้วเกลาเป็นหน้า</li>
+  <li><b>สิ้นเดือน</b> — อ่านทุกหน้าที่เขียนเดือนนั้นต่อกัน ตัดซ้ำ ปรับน้ำเสียงให้เป็นคนเดียวกัน</li>
+ </ul>
+ <h3>3. สูตรหนึ่งหน้า</h3>
+ <ol>
+  <li><b>ชื่อเรื่อง</b> — เป็นประโยคที่ใช้ได้ทันที ไม่ใช่หัวข้อกว้าง เช่น “ฟังให้จบ ก่อนตอบ” ดีกว่า “การรับฟัง”</li>
+  <li><b>บทความ 3–5 บรรทัด</b> — บรรทัด 1 สถานการณ์จริง · บรรทัด 2–3 สิ่งที่ทำและผลที่เกิด · บรรทัดสุดท้าย หลักคิดที่ได้</li>
+  <li><b>ภาพดินสอ</b> — วาดสัญลักษณ์ ไม่ใช่วาดซ้ำสิ่งที่ข้อความบอกแล้ว 1 ภาพ = 1 อุปมา (ประตูที่เปิดไว้, กุญแจ, หู) ถ้าอยากได้ลายมือจริง วาดบนกระดาษแล้วถ่ายรูปอัปโหลด</li>
+  <li><b>ข้อคิดและการนำไปใช้</b> — 3 ข้อ ขึ้นต้นด้วยคำกริยา ทำได้ภายในพรุ่งนี้</li>
+  <li><b>ข้อระวัง</b> — 2–3 ข้อ นึกถึงคนที่จะเอาไปใช้ผิดวิธี</li>
+ </ol>
+ <h3>4. โครงเล่มและระยะเวลา</h3>
+ <table class="plan"><thead><tr><th>ส่วน</th><th>เนื้อหา</th><th>หน้า</th></tr></thead><tbody>
+  <tr><td>บทนำ</td><td>ทำไมต้อง TOILET · ช่วงเวลาส่วนตัวที่ไอเดียเกิด</td><td>2</td></tr>
+  <tr><td>ภาค T O I L E T</td><td>อักษรละ 8 หน้า (เรื่องเปิด 1 + สนามใน webapp 5 + ระดับความคิด 2)</td><td>48</td></tr>
+  <tr><td>บทส่งท้าย</td><td>การใช้ TOILET ทั้งระบบ · เช็กลิสต์สัปดาห์ละครั้ง</td><td>2</td></tr>
+  <tr><td colspan="2"><b>รวม</b> — ที่ 1.5 หน้า/สัปดาห์ ใช้ราว 35 สัปดาห์ (ประมาณ 8 เดือน)</td><td><b>52</b></td></tr>
+ </tbody></table>
+ <h3>5. ข้อแนะนำจากคนที่เขียนหนังสือจบ</h3>
+ <ul>
+  <li>เขียนไม่ต้องเรียงลำดับ เขียนอักษรที่มีเรื่องอยู่ในใจก่อน สารบัญจะจัดลำดับให้เอง</li>
+  <li>หนึ่งหน้ามีหนึ่งเรื่องเท่านั้น ถ้ามีสองบทเรียน แยกเป็นสองหน้า</li>
+  <li>ใช้เสียงของตัวเอง ให้ Claude ช่วยเรียบเรียงได้ แต่เหตุการณ์และบทเรียนต้องเป็นของคุณ — อ่านทวนทุกครั้งว่าไม่มีอะไรที่ไม่ได้เกิดขึ้นจริง</li>
+  <li>เปลี่ยนชื่อคนและตัดตัวเลขลับของบริษัทออก ถ้าเล่าเรื่องเพื่อนร่วมงาน ขออนุญาตก่อนเผยแพร่</li>
+  <li>ครบแต่ละภาค (8 หน้า) ให้คนอ่านจริง 2–3 คน — หัวหน้างาน ช่าง และคนนอกสายงาน — ถามว่าหน้าไหนอยากเอาไปใช้ หน้าไหนอ่านข้าม</li>
+  <li>เมื่อยังไม่มีอารมณ์เขียน ไปที่คลังหัวข้อแล้วกดสุ่ม ตอบคำถามท้ายการ์ดในบันทึกประจำวันแค่ 3 บรรทัด</li>
+ </ul>
+ <div class="callout">หน้าตัวอย่าง 7 หน้าในเล่มเป็น “ฉบับร่างตัวอย่าง” ที่เรียบเรียงจากนิยามเดิมและ webapp — ให้แทนเหตุการณ์ในแต่ละหน้าด้วยเรื่องจริงของคุณ แล้วเปลี่ยนสถานะเป็น “เสร็จแล้ว”</div>
+</section>
+</main>
+
+<style>
+.dlg{position:fixed;inset:0;background:rgba(10,15,25,.5);display:grid;place-items:center;z-index:20;padding:16px}
+.dlg[hidden]{display:none}
+.dlg>div{background:var(--bg);border-radius:12px;padding:22px;max-width:420px;width:100%;display:grid;gap:14px}
+</style>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="ดูรูป"><div><img id="lbImg" alt="รูปที่แนบในบันทึก"><div class="row"><button class="btn y" id="lbClose">ปิด</button></div></div></div>
+<div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgT"><div><h3 id="dlgT">ลบหน้านี้?</h3><p id="dlgP" style="margin:0">ลบแล้วกู้คืนไม่ได้</p><div class="row"><button class="btn d" id="dlgOk">ลบ</button><button class="btn" id="dlgNo">ยกเลิก</button></div></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lines=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
+
+const LET=[
+ {k:'P',ch:'P',en:'Preface',th:'บทนำ',pos:-1,sk:'toilet',def:'ที่มาของ TOILET of CEO — ไอเดียเกิดในช่วงเวลาส่วนตัวที่เงียบที่สุด'},
+ {k:'T1',ch:'T',en:'Transparency',th:'ความโปร่งใส',pos:0,sk:'ledger',def:'เปิดเผยผลประกอบการและกำไรอย่างตรงไปตรงมา ให้ทีมเห็นตัวเลขจริงและร่วมกันแก้ไของค์กร',alt:'Technology / Trust',q:'เคยมีครั้งไหนที่การเปิดตัวเลขจริง เปลี่ยนการตัดสินใจของทีม?'},
+ {k:'O',ch:'O',en:'Open-Door Ownership',th:'ความเป็นเจ้าของที่เปิดกว้าง',pos:1,sk:'door',def:'สร้างความรู้สึกเป็นเจ้าของ ผ่านการสื่อสารที่เปิดกว้างและเข้าถึงผู้บริหารได้',alt:'Ownership / Operational',q:'ใครในทีมเคยลุกขึ้นแก้ปัญหาเหมือนเป็นเจ้าของเอง และเพราะอะไร?'},
+ {k:'I',ch:'I',en:'Incentive',th:'ค่าตอบแทนจูงใจ',pos:2,sk:'sprout',def:'ผลตอบแทน สวัสดิการ และรางวัลที่ตอบโจทย์ เพื่อกระตุ้นให้สร้างผลงานที่ดีเยี่ยม',alt:'Integrity / Innovation',q:'รางวัลหรือโอกาสแบบไหน ที่เคยทำให้ทีมฮึดสู้มากที่สุด?'},
+ {k:'L',ch:'L',en:'Listening',th:'การรับฟัง',pos:3,sk:'ear',def:'รับฟังปัญหาและไอเดียจากพนักงานทุกระดับ เพื่อนำมาพัฒนาองค์กร',alt:'Leadership / Lifecycle',q:'เคยได้ยินอะไรจากหน้างาน ที่ทำให้คุณเปลี่ยนวิธีคิด?'},
+ {k:'E',ch:'E',en:'Empathy & Engagement',th:'ความเข้าใจและความผูกพัน',pos:4,sk:'heart',def:'บริหารด้วยความเข้าใจความรู้สึก และสร้างความผูกพันระยะยาว',alt:'Environmental / Empathy',q:'ช่วงไหนที่การเข้าใจความรู้สึกคน แก้ปัญหาที่ตัวเลขแก้ไม่ได้?'},
+ {k:'T2',ch:'T',en:'Trusted & Treasured',th:'ความไว้วางใจและคุณค่า',pos:5,sk:'key',def:'ได้รับความไว้วางใจ และได้รับการยอมรับจากผู้บริหารว่าเป็นคนมีคุณค่า',alt:'Transformation / Training',q:'เคยมอบความไว้ใจให้ใคร แล้วเขาทำได้เกินคาดไหม?'}
+];
+const LK=Object.fromEntries(LET.map(l=>[l.k,l]));
+
+const DIMS=[
+ {k:'d0',n:'Smart Building',it:[['Technology Integration','Reliability System เชื่อม iMATOMs ตรวจสถานะเครื่องจักร Real-time'],['Operational Excellence','ประวัติการบำรุงรักษาและการเดินเครื่องแม่นยำ'],['Integrity & Safety','มาตรฐาน FMS เน้นความปลอดภัยและจริยธรรมวิชาชีพ'],['Lifecycle Costing','บริหารต้นทุนพลังงานและซ่อมบำรุงตลอดอายุ'],['Environmental Impact','ESG & Decarbonization ลดก๊าซเรือนกระจก'],['Training & Skill Up','Skill Up Level ให้ทีมก้าวทัน Smart Building']]},
+ {k:'d1',n:'Behavioral Framework',it:[['Trust through Start with WHY','เข้าใจเป้าหมายที่แท้จริงของการกระทำ'],['Ownership in Problem Solving','Ownership & Possibility ไม่ปฏิเสธงาน'],['Integrity in Habits','Cue-Routine-Reward สร้างวินัยที่ยั่งยืน'],['Leadership in Time Management','สำคัญ/เร่งด่วน สร้างภาวะผู้นำในตนเอง'],['Empathy & Communication','หลัก LATTE: Listen, Acknowledge, Take action, Thank, Explain'],['Total Balance (8 Pillars)','สุขภาพ งาน เงิน เพื่อความสุขที่ยั่งยืน']]},
+ {k:'d2',n:'Process Development',it:[['Tech-Driven Process','IoT, Dashboard, Appsheet ลดงานซ้ำซ้อน'],['Optimized Workflow (LEAN)','Six Sigma (DMAIC) กำจัดความสูญเปล่า'],['Individual OKRs','SMART KPIs & OKRs ที่วัดผลได้และท้าทาย'],['Logical Thinking','Conclusion & Framework Thinking ออกแบบกระบวนการ'],['Efficiency Analytics','AI Analytics ปรับปรุงต่อเนื่อง'],['Transparent Data','ข้อมูลโปร่งใส ตรวจสอบได้ผ่าน WebApps']]},
+ {k:'d3',n:'Academy Challenge Skill',it:[['Training Modules','Hard Skill วิศวกรรม + Soft Skill บริหาร'],['On-the-job Challenge','แก้ปัญหาหน้างานจริง (Project-based)'],['Interactive Learning','สื่อดิจิทัลและแอปทดสอบทักษะ'],['Lifelong Growth','วัฒนธรรมการเรียนรู้ไม่สิ้นสุด'],['Evaluation & Feedback','ประเมินผลยุติธรรม ส่งเสริมการพัฒนา'],['Talent Transformation','ปั้นดาวเด่นสู่ผู้บริหารในอนาคต']]},
+ {k:'d4',n:'One Person Business',it:[['Thinking as a Business Owner','เห็นความคุ้มค่าและกำไรในทุกกิจกรรม'],['Opportunity Seeking','หาโอกาสลดค่าใช้จ่ายหรือเพิ่มรายได้'],['Innovation for Value','นวัตกรรมเล็ก ๆ ลดต้นทุน เพิ่มมูลค่า'],['Leveraging Assets','ใช้ทรัพยากรที่มีให้คุ้มที่สุด'],['Entrepreneurial Spirit','ความเป็น Intrapreneur ในองค์กร'],['Total Value Creation','วัดที่คุณค่าที่สร้าง ไม่ใช่ชั่วโมงทำงาน']]}
+];
+const LV=[
+ ['CEO / Owner','Invest in training infrastructure|Build ownership culture|Promote excellence|Develop future leaders|Foster learning ecosystem|Attract top talent'],
+ ['Managing Director','Design capability programs|Develop management skills|Build professional integrity|Develop leadership skills|Foster team engagement|Build management bench strength'],
+ ['Director','Coordinate training programs|Support employee growth|Build professional standards|Develop supervisory skills|Create learning opportunities|Mentor emerging leaders'],
+ ['Manager / HOD','Assign training tasks|Support team development|Model professional behavior|Coach on time management|Provide feedback & recognition|Develop subordinate skills'],
+ ['Supervisor','Learn new tools & systems|Take ownership of growth|Follow professional standards|Manage work-life balance|Seek feedback from team|Help train new staff'],
+ ['Staff / Employee','Complete assigned training|Take ownership of learning|Build professional habits|Balance work and personal growth|Ask for feedback|Help others learn']
+].map((x,i)=>({k:'lv'+i,n:'ระดับ '+x[0],it:x[1].split('|').map(t=>[x[0],t])}));
+const ARENAS=[...DIMS,...LV];
+const AK=Object.fromEntries(ARENAS.map(a=>[a.k,a]));
+const arenaItem=(dk,lk)=>{const a=AK[dk],l=LK[lk];if(!a||!l||l.pos<0)return null;return {a,it:a.it[l.pos]}};
+const dimLabel=(dk,lk)=>{const r=arenaItem(dk,lk);if(r)return r.a.n+' · '+r.it[1]+(r.a.k[0]==='d'?' ('+r.it[0]+')':'');return AK[dk]?AK[dk].n:''};
+
+/* ---------- pencil sketches ---------- */
+const star=(cx,cy,r)=>{let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;p+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+' '+(cy+rr*Math.sin(a)).toFixed(1)}return p+'Z'};
+const gear=(cx,cy,r,n)=>{let p='';for(let i=0;i<n*4;i++){const a=i*Math.PI*2/(n*4),rr=(i%4<2)?r:r*.82;p+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+' '+(cy+rr*Math.sin(a)).toFixed(1)}return p+'Z'};
+const coins=()=>{let s='';for(let i=0;i<5;i++){const y=246-i*16;s+=`<path d="M140 ${y} v-10 M260 ${y} v-10 M140 ${y} A60 14 0 0 0 260 ${y}"/>`;if(i===4)s+=`<ellipse cx="200" cy="${y-10}" rx="60" ry="14"/>`}return s};
+const bulb=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0 C-20 0 -28 20 -18 34 C-12 42 -10 48 -10 54 L10 54 C10 48 12 42 18 34 C28 20 20 0 0 0Z"/><path d="M-8 60 h16 M-6 66 h12 M0 -16 v-10 M-26 -8 l-8 -7 M26 -8 l8 -7 M-34 16 h-11 M34 16 h11"/></g>`;
+const SK={
+ toilet:['ห้องแห่งความคิด',`<rect x="150" y="55" width="100" height="70" rx="6"/><rect class="h" x="150" y="55" width="24" height="70" rx="4"/><path d="M232 72 h14 M165 125 h70"/><ellipse class="w" cx="200" cy="148" rx="78" ry="20"/><ellipse cx="200" cy="148" rx="58" ry="12"/><path d="M124 152 C128 195 160 212 178 216 L172 258 L228 258 L222 216 C240 212 272 195 276 152"/><path class="h" d="M126 160 C134 196 160 210 178 216 L172 258 L188 258 L188 214 C160 204 140 188 134 160Z"/>${bulb(318,36,.9)}<path class="ds" d="M296 96 C280 110 268 122 262 136"/>`],
+ ledger:['สมุดบัญชีที่เปิดกาง',`<path d="M200 90 C170 75 120 72 70 82 L70 232 C120 222 170 225 200 240 Z"/><path d="M200 90 C230 75 280 72 330 82 L330 232 C280 222 230 225 200 240 Z"/><path d="M200 90 V240 M90 112 C120 106 150 106 182 112 M90 132 C120 126 150 126 182 132 M90 152 C120 146 150 146 182 152 M90 172 C120 166 140 166 160 170"/><rect class="h" x="222" y="176" width="16" height="40"/><rect x="248" y="158" width="16" height="58"/><rect class="h" x="274" y="138" width="16" height="78"/><rect x="300" y="116" width="16" height="100"/><path d="M222 160 L256 138 L282 120 L314 96 M302 94 h13 v13"/><circle cx="126" cy="200" r="22"/><path d="M142 216 L164 238"/>`],
+ door:['ประตูที่เปิดไว้',`<path d="M40 260 H360 M150 260 V40 H270 V260"/><path class="h" d="M150 40 L100 60 L100 250 L150 260 Z"/><path d="M150 40 L100 60 L100 250 L150 260"/><circle class="w" cx="112" cy="156" r="5"/><path class="ds" d="M180 80 L350 40 M182 130 L366 120 M182 190 L362 210"/><path d="M190 260 L230 300 M250 260 L320 300"/>`],
+ sprout:['เหรียญที่งอกงาม',`${coins()}<path d="M200 168 C196 132 206 108 200 72"/><path class="h" d="M200 124 C170 119 150 99 148 80 C175 82 195 98 200 124Z"/><path d="M200 124 C170 119 150 99 148 80 C175 82 195 98 200 124Z M201 100 C225 97 248 80 252 60 C226 62 206 77 201 100Z"/><path d="M300 90 v20 M290 100 h20 M98 130 v14 M91 137 h14"/>`],
+ ear:['หูที่ตั้งใจฟัง',`<path d="M240 60 C300 55 318 130 285 165 C268 183 270 215 245 228 C225 238 205 228 208 210 M240 60 C215 62 200 85 205 110 M250 95 C278 95 285 130 265 145 C252 155 255 170 245 175"/><path class="h" d="M240 60 C300 55 318 130 285 165 C292 130 280 80 240 60Z"/><path d="M160 112 C170 127 170 147 160 162 M140 100 C156 122 156 152 140 174 M120 88 C142 117 142 157 120 186"/><path d="M30 50 h70 a10 10 0 0 1 10 10 v24 a10 10 0 0 1 -10 10 h-46 l-14 14 v-14 h-10 a10 10 0 0 1 -10 -10 v-24 a10 10 0 0 1 10 -10z"/><path d="M48 72 h1 M64 72 h1 M80 72 h1 M30 200 h58 a10 10 0 0 1 10 10 v20 a10 10 0 0 1 -10 10 h-44 l-12 12 v-12 h-2 a10 10 0 0 1 -10 -10 v-20 a10 10 0 0 1 10 -10z"/>`],
+ heart:['มือที่โอบหัวใจ',`<path class="h" d="M200 130 C200 100 160 80 145 105 C130 130 170 155 200 180Z"/><path d="M200 130 C200 100 160 80 145 105 C130 130 170 155 200 180 C230 155 270 130 255 105 C240 80 200 100 200 130Z"/><path d="M60 170 C80 215 140 250 200 250 M60 170 C70 160 85 165 92 180 C100 165 115 170 118 186 C126 175 140 182 140 196 M340 170 C320 215 260 250 200 250 M340 170 C330 160 315 165 308 180 C300 165 285 170 282 186 C274 175 260 182 260 196"/><path d="M120 70 l-10 -10 M280 70 l10 -10 M200 56 v-14"/>`],
+ key:['กุญแจแห่งความไว้ใจ',`<circle cx="120" cy="160" r="40"/><circle cx="120" cy="160" r="14"/><path class="h" d="M160 160 H320 V168 H160Z"/><path d="M160 152 H320 V168 H160 M280 168 v22 h14 v-22 M300 168 v14 h12 v-14"/><path class="h" d="${star(296,82,28)}"/><path d="${star(296,82,28)}"/><path d="M95 126 C80 96 100 80 114 100 M330 60 l12 -8 M262 50 l-10 -8"/>`],
+ building:['อาคารอัจฉริยะ',`<path d="M60 262 H340 M140 262 V72 L230 52 V262 M230 52 L280 76 V262"/><path class="h" d="M230 52 L280 76 V262 H230Z"/>${Array.from({length:21},(_,i)=>`<rect x="${152+(i%3)*24}" y="${88+Math.floor(i/3)*24}" width="13" height="13"/>`).join('')}<path d="M168 36 Q185 22 202 36 M160 26 Q185 6 210 26"/><circle cx="185" cy="44" r="2"/><path d="M310 262 V220 M310 232 C290 228 290 200 310 196 C330 200 330 228 310 232"/>`],
+ gear:['เฟืองกระบวนการ',`<path d="${gear(160,150,72,12)}"/><circle cx="160" cy="150" r="24"/><path class="h" d="${gear(268,206,46,9)}"/><path d="${gear(268,206,46,9)}"/><circle class="w" cx="268" cy="206" r="14"/><path class="ds" d="M60 260 C120 280 280 280 340 250"/>`],
+ cap:['หมวกแห่งการเรียนรู้',`<path class="h" d="M140 128 V172 C170 192 230 192 260 172 V128Z"/><path d="M140 128 V172 C170 192 230 192 260 172 V128"/><path class="w" d="M200 66 L320 106 L200 146 L80 106 Z"/><path d="M200 66 L320 106 L200 146 L80 106 Z M200 106 L300 114 V160 M294 160 l6 22 l6 -22"/><path d="M120 236 C150 226 180 228 200 240 C220 228 250 226 280 236 M200 240 V214 M120 236 V212 C150 202 180 204 200 214 C220 204 250 202 280 212 V236"/>`],
+ briefcase:['ธุรกิจคนเดียว',`<rect x="110" y="140" width="180" height="110" rx="10"/><path class="h" d="M110 186 H290 V240 a10 10 0 0 1 -10 10 H120 a10 10 0 0 1 -10 -10Z"/><path d="M170 140 V122 h60 V140 M110 184 H290"/><rect class="w" x="190" y="176" width="20" height="16"/><path d="M60 112 L130 84 L180 98 L320 36 M304 34 h16 v16"/>`],
+ bulb:['หลอดไฟไอเดีย',`${bulb(200,70,2)}<path class="h" d="M182 104 C170 120 180 150 190 168 L196 176 L196 132Z"/>`],
+ ladder:['บันไดความคิด 6 ระดับ',`<path d="M140 270 L184 60 M260 270 L216 60"/>${[0,1,2,3,4,5].map(i=>{const t=.1+i*.16,y=270-t*210;return `<path d="M${(140+44*t).toFixed(0)} ${y.toFixed(0)} H${(260-44*t).toFixed(0)}"/>`}).join('')}<path d="M200 60 V18"/><path class="h" d="M200 18 L244 28 L200 40Z"/><path d="M200 18 L244 28 L200 40"/>`]
+};
+const skSvg=(k)=>{const s=SK[k]||SK.toilet;return `<svg viewBox="0 0 400 300" class="sk" role="img" aria-label="${esc(s[0])}"><ellipse cx="200" cy="272" rx="130" ry="9" fill="url(#hatch)" opacity=".5"/><g class="pen" filter="url(#rough)">${s[1]}</g><g class="pen p2" filter="url(#rough2)" transform="translate(1.4 .9)">${s[1]}</g></svg>`};
+const sketchHTML=p=>{if(p.sketchImg&&/^data:image\/(jpeg|png|webp|svg\+xml)/.test(p.sketchImg))return `<img src="${esc(p.sketchImg)}" alt="${esc(p.caption||'ภาพวาดประกอบ')}">`;return skSvg(p.sketch||(LK[p.letter]||LET[1]).sk)};
+
+/* ---------- page render ---------- */
+const ul=s=>{const a=lines(s);return a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="note" style="color:#888">—</p>'};
+const fmtD=ms=>ms?new Date(ms).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'}):'';
+function pageHTML(p,no){
+ const l=LK[p.letter]||LET[1],dl=dimLabel(p.dim,p.letter);
+ return `<article class="sheet">
+ <div class="sh-top"><span class="tile sm">${esc(l.ch)}</span><span class="sh-l">สอดคล้องกับอักษร <b>${esc(l.ch)} — ${esc(l.en)} · ${esc(l.th)}</b></span><span class="sh-no">หน้า ${no||'—'}</span></div>
+ <h2 class="sh-t"><mark>${esc(p.title||'ชื่อเรื่อง')}</mark></h2>
+ <p class="sh-story">${esc(lines(p.story).join('\n')||'บทความสั้น 3–5 บรรทัด…')}</p>
+ <figure class="sh-fig">${sketchHTML(p)}${p.caption?`<figcaption>${esc(p.caption)}</figcaption>`:''}</figure>
+ <div class="sh-cols"><div><h3>ข้อคิดและการนำไปใช้จริง</h3>${ul(p.insight)}</div><div class="warn"><h3>ข้อระวังในการนำไปใช้</h3>${ul(p.caution)}</div></div>
+ <footer class="sh-foot"><span>${dl?'เชื่อมกับ webapp: '+esc(dl):'TOILET of CEO'}</span><span>${p.sample?'<span class="tag">ฉบับร่างตัวอย่าง</span> ':''}${p.status==='done'?'เสร็จแล้ว':'ฉบับร่าง'} · ${esc(fmtD(p.updated||p.created))}</span></footer></article>`}
+
+/* ---------- state & storage ---------- */
+let db=null,sample=null,PAGES=[],NOTES=[],cur=null,filt=null,editId=null,ifilt='all';
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return []}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+PAGES=LS.get('toc_pages');NOTES=LS.get('toc_notes');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+async function put(col,o){
+ if(db){await db.collection(col).doc(o.id).set(o)}
+ const arr=col==='pages'?PAGES:NOTES,i=arr.findIndex(x=>x.id===o.id);if(i<0)arr.push(o);else arr[i]=o;
+ if(!db)LS.set('toc_'+col,arr);renderAll()}
+async function rm(col,id){
+ if(db){await db.collection(col).doc(id).delete()}
+ const arr=col==='pages'?PAGES:NOTES,i=arr.findIndex(x=>x.id===id);if(i>=0)arr.splice(i,1);
+ if(!db)LS.set('toc_'+col,arr);renderAll()}
+const rowsOf=s=>{const d=s&&(s.docs||s);return Array.isArray(d)?d.map(x=>{const v=typeof x.data==='function'?x.data():(x.data||x);return {...v,id:x.id||v.id}}):[]};
+
+const ORDER=LET.map(l=>l.k);
+const sorted=()=>[...PAGES].sort((a,b)=>(ORDER.indexOf(a.letter)-ORDER.indexOf(b.letter))||((a.created||0)-(b.created||0)));
+
+/* ---------- header ---------- */
+const DAY=864e5;
+const monday=()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()};
+function renderHead(){
+ $('#tiles').innerHTML=LET.slice(1).map(l=>`<button class="tile${filt===l.k?' on':''}" data-f="${l.k}" title="${esc(l.en)}">${esc(l.ch)}<small>${esc(l.en.split(' ')[0])}</small></button>`).join('');
+ const m=monday(),wk=PAGES.filter(p=>(p.created||0)>=m&&!p.sample).length;
+ $('#wkN').textContent=wk;$('#wkDots').innerHTML=[0,1].map(i=>`<span class="dot${wk>i?' f':''}"></span>`).join('');
+ const days=new Set(NOTES.map(n=>{const d=new Date(n.created);d.setHours(0,0,0,0);return d.getTime()}));
+ let dc=0;$('#dayDots').innerHTML=[0,1,2,3,4,5,6].map(i=>{const f=days.has(m+i*DAY);if(f)dc++;return `<span class="dot${f?' f':''}" title="${['จ','อ','พ','พฤ','ศ','ส','อา'][i]}"></span>`}).join('');
+ $('#dayN').textContent=dc+'/7 วัน';
+ const ws=new Set(PAGES.filter(p=>!p.sample).map(p=>{const d=new Date(p.created);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()}));
+ let w=m,s=0;if(!ws.has(w))w-=7*DAY;while(ws.has(w)){s++;w-=7*DAY}
+ $('#streak').textContent=s+' สัปดาห์';$('#total').textContent=PAGES.length+' หน้า'}
+
+/* ---------- book ---------- */
+const COVER_SVG="<svg class=\"cv-fig\" viewBox=\"130 6 440 478\" role=\"img\" aria-label=\"ภาพวาดเส้นดินสอเข้ม ชายใส่สูทนั่งบนชักโครก เอากำปั้นเท้าคาง ข้อศอกวางบนเข่า เหนือศีรษะมีเครื่องหมายคำถามและหลอดไฟ\"><defs><filter id=\"bdR1\" x=\"-5%\" y=\"-5%\" width=\"110%\" height=\"110%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\".035\" numOctaves=\"2\" seed=\"4\"/><feDisplacementMap in=\"SourceGraphic\" scale=\"1.6\"/></filter>\n<filter id=\"bdS\" x=\"-10%\" y=\"-10%\" width=\"130%\" height=\"130%\"><feDropShadow dx=\"6\" dy=\"10\" stdDeviation=\"7\" flood-color=\"#5a1e00\" flood-opacity=\".45\"/></filter><filter id=\"bdR2\" x=\"-5%\" y=\"-5%\" width=\"110%\" height=\"110%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\".05\" numOctaves=\"2\" seed=\"11\"/><feDisplacementMap in=\"SourceGraphic\" scale=\"3.6\"/></filter>\n<pattern id=\"bdH\" width=\"5\" height=\"5\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(38)\"><rect width=\"5\" height=\"5\" fill=\"#fff\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"5\" stroke=\"#1b1b1f\" stroke-width=\"1\" opacity=\".75\"/></pattern>\n<pattern id=\"bdX\" width=\"5\" height=\"5\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(-40)\"><rect width=\"5\" height=\"5\" fill=\"#fff\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"5\" stroke=\"#1b1b1f\" stroke-width=\".9\" opacity=\".6\"/></pattern><g id=\"bdArt\"><path d=\"M150 494 H560\" stroke-width=\"4\"/><path d=\"M498 276 h52 M524 276 v10\"/><circle cx=\"524\" cy=\"306\" r=\"22\" fill=\"#fff\"/><circle cx=\"524\" cy=\"306\" r=\"8\"/><path d=\"M502 306 v40 l8 -6 l8 6 l8 -6 l8 6 l8 -6 l4 4 v-38\"/><rect x=\"150\" y=\"205\" width=\"58\" height=\"125\" rx=\"8\" fill=\"#fff\"/><rect x=\"150\" y=\"205\" width=\"20\" height=\"125\" rx=\"6\" fill=\"url(#bdH)\" stroke=\"none\"/><path d=\"M144 205 h70 M190 222 h12\"/>\n<path d=\"M200 352 L352 352 C356 388 332 410 302 416 L294 490 L238 490 L242 416 C224 410 206 388 200 352 Z\" fill=\"#fff\"/>\n<path d=\"M206 366 C212 390 224 404 242 416 L238 490 L254 490 L258 410 C240 402 226 390 216 368 Z\" fill=\"url(#bdH)\" stroke=\"none\"/>\n<path d=\"M196 345 H358 M198 352 H354\"/>\n<path d=\"M238 334 L390 326 C404 328 410 346 402 360 L240 366 C226 362 224 340 238 334 Z\" fill=\"url(#bdX)\"/>\n<path d=\"M378 352 L386 476 L414 476 L408 346 Z\" fill=\"url(#bdX)\"/><path d=\"M378 478 C376 493 434 498 448 490 C446 480 426 474 414 474 Z\" fill=\"#2f3236\"/>\n<path d=\"M300 228 C268 232 246 262 240 300 L234 346 L306 350 C318 316 334 282 346 250 C336 236 318 226 300 228 Z\" fill=\"url(#bdH)\"/>\n<path d=\"M300 228 C268 232 246 262 240 300 L234 346 L306 350\" fill=\"url(#bdX)\" stroke=\"none\" opacity=\".6\"/>\n<path d=\"M316 226 L328 206 L350 214 L344 240 Z\" fill=\"#fff\"/>\n<path d=\"M330 234 L346 240 L332 280 L326 262 Z\" fill=\"#fff\"/><path d=\"M335 244 L342 246 L332 272 L329 266 Z\" fill=\"#2f3236\"/>\n<path d=\"M310 238 C336 268 356 300 374 334 L396 326 C378 290 358 258 334 230 Z\" fill=\"url(#bdH)\"/>\n<path d=\"M376 334 L366 252 L390 248 L398 330 Z\" fill=\"url(#bdH)\"/><path d=\"M366 256 L390 252\"/>\n<path d=\"M330 176 C330 150 352 136 374 140 C396 144 408 162 404 182 C412 186 410 196 402 198 C402 210 394 218 382 220 L370 222 C346 222 330 200 330 176 Z\" fill=\"#fff\"/>\n<path d=\"M332 172 C330 146 356 134 378 138 C396 142 408 154 406 170 C394 160 378 158 366 166 C354 174 342 176 332 172 Z\" fill=\"url(#bdH)\"/>\n<path d=\"M344 188 C340 182 346 176 350 184\" /><path d=\"M384 180 l12 -3 M388 190 h8 M388 210 h10\"/>\n<path d=\"M360 226 C358 212 390 210 392 226 C394 244 362 246 360 226 Z\" fill=\"#fff\"/><path d=\"M364 222 h22 M366 232 h20\"/><path d=\"M232 66 C232 32 282 26 288 54 C294 80 258 86 262 114\" stroke-width=\"5\"/><circle cx=\"262\" cy=\"132\" r=\"5\" fill=\"#2f3236\"/>\n<path d=\"M372 42 C350 42 342 64 352 80 C358 88 360 94 360 102 L382 102 C382 94 384 88 390 80 C400 64 392 42 372 42 Z\" fill=\"#fff\"/>\n<path d=\"M364 108 h18 M366 115 h14 M372 26 v-10 M344 36 l-8 -7 M400 36 l8 -7 M334 62 h-11 M410 62 h11 M360 82 C364 72 372 74 372 86 C372 74 380 72 384 82\"/></g></defs><g filter=\"url(#bdS)\"><g fill=\"none\" stroke=\"#141417\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" filter=\"url(#bdR1)\"><use href=\"#bdArt\"/></g></g><g fill=\"none\" stroke=\"#141417\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\".35\" filter=\"url(#bdR2)\" transform=\"translate(2 1.5)\"><use href=\"#bdArt\"/></g></svg>";
+const COVER0={of:'of CEO',th:'ห้องเงียบและเจ็บปวด',tag:'คุณค่าที่ถูกมองข้าม ถูกผลักดันเป็นแรงบันดาลใจ',q:'“A space where innovation ideas are born, is in the mostly private moments”',by:'เขียนโดย',pen:'iMATOMs',cp1:'© 2026 TKO_iMATOMs สงวนลิขสิทธิ์ตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537',cp2:'ห้ามคัดลอก ทำซ้ำ หรือเผยแพร่ส่วนหนึ่งส่วนใดของหนังสือนี้ โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษรจากผู้เขียน',c1:'#ee6a1f',c2:'#5b2a86',img:'',imgData:''};
+let COVER={...COVER0},cvDraft=null;
+const hex=(v,d)=>/^#[0-9a-f]{6}$/i.test(v||'')?v:d;
+function coverPic(c){if(c.img&&/^[\w-]+$/.test(c.img))return '/_blob/'+c.img;if(c.imgData&&/^data:image\/(png|jpeg|webp);base64,/.test(c.imgData))return c.imgData;return ''}
+function coverHTML(c){c={...COVER0,...(c||COVER)};const c1=hex(c.c1,COVER0.c1),c2=hex(c.c2,COVER0.c2),pic=coverPic(c);
+ return `<article class="cover" aria-label="หน้าปก TOILET of CEO" style="background-color:${c2};background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(180deg,${c1} 0%,${c1} 70%,${c2} 70%,${c2} 100%)"><div class="cv-tiles" aria-label="TOILET"><span style="color:${c2}">T</span><span style="color:${c2}">O</span><span style="color:${c2}">I</span><span style="color:${c2}">L</span><span style="color:${c2}">E</span><span style="background:${c2}">T</span></div><div class="cv-of">${esc(c.of)}</div><div class="cv-th">${esc(c.th)}</div>${c.tag?`<div class="cv-tag" style="background:${c2}">${esc(c.tag)}</div>`:''}${pic?`<img class="cv-pic" src="${esc(pic)}" alt="ภาพกลางปก">`:COVER_SVG}<div class="cv-bot"><p class="cv-q">${esc(c.q)}</p><div><p class="cv-by">${esc(c.by)}</p><p class="cv-pen">${esc(c.pen)}</p></div><div class="cv-cp"><p>${esc(c.cp1)}</p><p>${esc(c.cp2)}</p></div></div></article>`}
+const CVF={of:'cvOf',th:'cvTh',tag:'cvTag',q:'cvQ',by:'cvBy',pen:'cvPen',cp1:'cvCp1',cp2:'cvCp2',c1:'cvC1',c2:'cvC2'};
+function openCover(){cvDraft={...COVER0,...COVER};for(const[k,id]of Object.entries(CVF))F(id).value=k==='c1'||k==='c2'?hex(cvDraft[k],COVER0[k]):cvDraft[k];F('cvMsg').textContent='';F('cved').hidden=false;$('#reader').innerHTML=coverHTML(cvDraft);F('cvTh').focus()}
+function readCover(){for(const[k,id]of Object.entries(CVF))cvDraft[k]=F(id).value;$('#reader').innerHTML=coverHTML(cvDraft)}
+function closeCover(){cvDraft=null;F('cved').hidden=true;renderBook()}
+function renderBook(){
+ if(cvDraft&&cur!=='cover')closeCover();
+ const all=sorted(),pages=filt?all.filter(p=>p.letter===filt):all,list=filt?pages:[{id:'cover'},...pages];
+ if(!cur||(cur!=='cover'&&!PAGES.find(p=>p.id===cur))||(cur==='cover'&&filt))cur=list[0]&&list[0].id;
+ $('#toc').innerHTML=(filt?`<button data-clear>แสดงทุกอักษร</button>`:`<button data-p="cover"${cur==='cover'?' aria-current="true"':''}><b>หน้าปก</b><br><span class="st">TOILET of CEO · ห้องเงียบและเจ็บปวด</span></button>`)+LET.filter(l=>!filt||l.k===filt).map(l=>{const ps=all.filter(p=>p.letter===l.k);
+  return `<h3><span class="tile sm">${esc(l.ch)}</span>${esc(l.en)}</h3>`+(ps.length?ps.map(p=>`<button data-p="${esc(p.id)}"${p.id===cur?' aria-current="true"':''}>${esc(p.title||'ไม่มีชื่อ')}<br><span class="st">หน้า ${all.indexOf(p)+1} · ${p.status==='done'?'เสร็จแล้ว':'ร่าง'}</span></button>`).join(''):`<div class="st" style="padding:0 10px">ยังไม่มีหน้า</div>`)}).join('');
+ const i=list.findIndex(x=>x.id===cur),prev=`<button class="btn" data-go="${i-1}"${i<=0?' disabled':''}>← หน้าก่อน</button>`,next=`<button class="btn" data-go="${i+1}"${i>=list.length-1?' disabled':''}>หน้าถัดไป →</button>`;
+ if(cur==='cover'){if(cvDraft)return;$('#reader').innerHTML=coverHTML();$('#pager').innerHTML=`${prev}<div class="row"><button class="btn o" id="cvEdit">แก้ไขหน้าปก</button><button class="btn" id="copyMd">คัดลอกทั้งเล่ม (Markdown)</button><button class="btn p" id="dlMd"${dls?'':' hidden'}>ดาวน์โหลดไฟล์สำรอง</button></div>${next}`;return}
+ const p=PAGES.find(x=>x.id===cur);
+ if(!p){$('#reader').innerHTML=`<div class="empty"><h3>ยังไม่มีหน้าในเล่ม</h3><p>เริ่มจากบันทึกประจำวัน หรือกดเขียนหน้าแรก</p><a class="btn p" href="#write" style="display:inline-flex;align-items:center;text-decoration:none">เขียนหน้าแรก</a></div>`;$('#pager').innerHTML='';return}
+ $('#reader').innerHTML=pageHTML(p,all.indexOf(p)+1);
+ $('#pager').innerHTML=`${prev}<div class="row"><button class="btn" data-edit="${esc(p.id)}">แก้ไขหน้านี้</button><button class="btn" id="copyMd">คัดลอกทั้งเล่ม (Markdown)</button><button class="btn p" id="dlMd"${dls?'':' hidden'}>ดาวน์โหลดไฟล์สำรอง</button></div>${next}`}
+function backupMd(){const d=new Date(),ymd=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+ const ns=[...NOTES].sort((a,b)=>a.created-b.created);
+ return {ymd,text:`<!-- สำรองเมื่อ ${d.toLocaleString('th-TH')} · ${PAGES.length} หน้า · ${NOTES.length} บันทึก -->\n\n`+bookMd()+'\n\n---\n\n# บันทึกประจำวัน\n\n'+(ns.length?ns.map(n=>`## ${fmtD(n.created)}${n.letter&&LK[n.letter]?' · อักษร '+LK[n.letter].ch+' '+LK[n.letter].en:''}\n\n${n.text||''}${noteImgs(n).length?`\n\n(แนบรูป ${noteImgs(n).length} รูป — ดูได้ใน webapp)`:''}\n`).join('\n'):'ยังไม่มีบันทึก\n')}}
+async function backup(btn){if(!dls)return;const {ymd,text}=backupMd();btn.disabled=true;const old=btn.textContent;btn.textContent='กำลังเตรียมไฟล์…';
+ try{await dls.save({filename:`TOILET of CEO สำรอง ${ymd}.md`,data:text});btn.textContent='ดาวน์โหลดแล้ว'}
+ catch(e){btn.textContent=e&&/cancel|declin|abort/i.test(String(e.code||e.message))?'ยกเลิกแล้ว':'ดาวน์โหลดไม่สำเร็จ'}
+ setTimeout(()=>{btn.textContent=old;btn.disabled=false},2500)}
+function bookMd(){return `# TOILET ${COVER.of}\n## ${COVER.th}\n*${COVER.tag}*\n\n${COVER.q}\n\n${COVER.by} ${COVER.pen} · ${COVER.cp1}\n\n---\n\n`+sorted().map((p,i)=>{const l=LK[p.letter]||LET[1];return `## หน้า ${i+1}: ${p.title}\n*อักษร ${l.ch} — ${l.en}*\n\n${lines(p.story).join('\n')}\n\n[ภาพ: ${p.caption||(SK[p.sketch]||SK.toilet)[0]}]\n\n**ข้อคิดและการนำไปใช้จริง**\n${lines(p.insight).map(x=>'- '+x).join('\n')}\n\n**ข้อระวัง**\n${lines(p.caution).map(x=>'- '+x).join('\n')}\n`}).join('\n---\n\n')}
+
+/* ---------- editor ---------- */
+const F=id=>$('#'+id);
+let draft={};
+function fillSelects(){
+ F('fLetter').innerHTML=LET.map(l=>`<option value="${l.k}">${esc(l.ch+' — '+l.en+' · '+l.th)}</option>`).join('');
+ F('jLetter').innerHTML='<option value="">ยังไม่รู้</option>'+LET.slice(1).map(l=>`<option value="${l.k}">${esc(l.ch+' — '+l.en)}</option>`).join('');
+ F('fDim').innerHTML='<option value="">— ไม่ระบุ —</option><optgroup label="5 มิติ">'+DIMS.map(d=>`<option value="${d.k}">${esc(d.n)}</option>`).join('')+'</optgroup><optgroup label="6 ระดับความคิด">'+LV.map(d=>`<option value="${d.k}">${esc(d.n)}</option>`).join('')+'</optgroup>';
+ F('skpick').innerHTML=Object.keys(SK).map(k=>`<button type="button" data-sk="${k}" aria-pressed="false">${skSvg(k)}${esc(SK[k][0])}</button>`).join('')}
+function readForm(){return {...draft,letter:F('fLetter').value,dim:F('fDim').value,title:F('fTitle').value.trim(),story:F('fStory').value,caption:F('fCap').value.trim(),insight:F('fIns').value,caution:F('fCau').value,status:F('fStatus').value,raw:F('fRaw').value}}
+function loadForm(p){
+ draft={...p};editId=p.id||null;
+ F('fLetter').value=p.letter||'T1';F('fDim').value=p.dim||'';F('fTitle').value=p.title||'';F('fStory').value=p.story||'';F('fCap').value=p.caption||'';
+ F('fIns').value=p.insight||'';F('fCau').value=p.caution||'';F('fStatus').value=p.status||'draft';F('fRaw').value=p.raw||'';
+ F('edTitle').textContent=editId?'แก้ไขหน้า':'เขียนหน้าใหม่';F('edDel').hidden=!editId;F('saveMsg').textContent='';F('skMsg').textContent='';F('aiMsg').textContent='';
+ updPrev()}
+function updPrev(){
+ const p=readForm();draft=p;
+ if(!p.sketch&&!p.sketchImg)p.sketch=(LK[p.letter]||LET[1]).sk;
+ for(const b of document.querySelectorAll('[data-sk]'))b.setAttribute('aria-pressed',String(!p.sketchImg&&b.dataset.sk===p.sketch));
+ const n=lines(p.story).length,h=F('storyHint');h.textContent=n+' บรรทัด'+(n<3||n>5?' — แนะนำ 3–5 บรรทัด':' ✓');h.className='hint'+(n&&(n<3||n>5)?' bad':'');
+ const ai=arenaItem(p.dim,p.letter);F('dimHint').textContent=ai?`อักษรนี้ในมิติ ${ai.a.n}: ${ai.it[0]} — ${ai.it[1]}`:(LK[p.letter]?LK[p.letter].def:'');
+ const no=editId?sorted().findIndex(x=>x.id===editId)+1:PAGES.length+1;
+ F('preview').innerHTML=pageHTML(p,no)}
+function noteOpts(){F('fromNote').innerHTML='<option value="">ดึงเรื่องจากบันทึกประจำวัน…</option>'+[...NOTES].sort((a,b)=>b.created-a.created).slice(0,30).map(n=>`<option value="${esc(n.id)}">${esc(fmtD(n.created)+' · '+n.text.slice(0,40))}</option>`).join('')}
+
+async function aiDraft(){
+ const p=readForm(),l=LK[p.letter],ai=arenaItem(p.dim,p.letter);
+ if(!p.raw.trim()&&!p.story.trim()){F('aiMsg').textContent='เล่าเหตุการณ์ในช่องวัตถุดิบก่อน 2–3 ประโยค';return}
+ F('aiDraft').disabled=true;F('aiMsg').textContent='Claude กำลังเรียบเรียง…';
+ const prompt=`คุณเป็นบรรณาธิการหนังสือ "TOILET of CEO" ของคุณกฤตนัน อ่อนสี (TKO) ผู้บริหารงานวิศวกรรมอาคาร
+นิยาม TOILET: ${LET.slice(1).map(x=>x.ch+' = '+x.en+': '+x.def).join(' / ')}
+หน้านี้สอดคล้องกับอักษร: ${l.ch} — ${l.en} (${l.def})
+${ai?'สนามที่นำไปใช้ใน webapp: '+ai.a.n+' — '+ai.it[0]+': '+ai.it[1]:''}
+ชื่อเรื่องร่าง: ${p.title||'-'}
+วัตถุดิบจากผู้เขียน (เรื่องจริง): ${p.raw||'-'}
+บทความเดิม: ${p.story||'-'}
+เรียบเรียงเป็นหนังสือ 1 หน้า ภาษาไทย น้ำเสียงผู้บริหารเล่าจากประสบการณ์ เรียบง่าย ไม่โอ้อวด ใช้มุมมองบุรุษที่ 1 ("ผม")
+ห้ามแต่งเหตุการณ์ ตัวเลข หรือชื่อคน ที่ไม่มีในวัตถุดิบ
+ตอบเป็น JSON เท่านั้น: {"title":"ชื่อเรื่องสั้นเป็นประโยคที่ใช้ได้ทันที","story":"บทความ 3-5 บรรทัด คั่นบรรทัดด้วย \\n","insight":"ข้อคิดและการนำไปใช้ 3 ข้อ ขึ้นต้นด้วยคำกริยา คั่นด้วย \\n","caution":"ข้อระวัง 2-3 ข้อ คั่นด้วย \\n","sketch":"เลือกหนึ่งใน ${Object.keys(SK).join(', ')}","caption":"คำบรรยายภาพสั้นไม่เกิน 12 คำ"}`;
+ try{const r=await sample.json(prompt);
+  if(r&&typeof r==='object'){for(const [k,id] of [['title','fTitle'],['story','fStory'],['insight','fIns'],['caution','fCau'],['caption','fCap']])if(typeof r[k]==='string'&&r[k].trim())F(id).value=r[k].trim();
+   if(SK[r.sketch]&&!draft.sketchImg)draft.sketch=r.sketch;updPrev();F('aiMsg').textContent='เรียบร้อย — อ่านทวนและแก้ให้เป็นเสียงของคุณก่อนบันทึก'}}
+ catch(e){F('aiMsg').textContent=e&&e.code==='rate_limited'?'ใช้งานถี่เกินไป ลองใหม่อีกสักครู่':'เรียบเรียงไม่สำเร็จ: '+(e&&e.message||'ลองใหม่อีกครั้ง');if(e&&e.code==='not_granted')F('aiDraft').hidden=true}
+ F('aiDraft').disabled=false}
+
+function cleanSvg(t){
+ const m=String(t||'').match(/<svg[\s\S]*<\/svg>/i);if(!m)return null;
+ const d=new DOMParser().parseFromString(m[0],'image/svg+xml'),s=d.documentElement;if(!s||s.nodeName.toLowerCase()!=='svg'||d.querySelector('parsererror'))return null;
+ d.querySelectorAll('script,foreignObject,image,a,iframe,style').forEach(n=>n.remove());
+ d.querySelectorAll('*').forEach(n=>{for(const a of [...n.attributes]){if(/^on/i.test(a.name)||(/href$/i.test(a.name)&&!/^#/.test(a.value)))n.removeAttribute(a.name)}});
+ if(!s.getAttribute('xmlns'))s.setAttribute('xmlns','http://www.w3.org/2000/svg');
+ const out=new XMLSerializer().serializeToString(s);return out.length<90000?out:null}
+async function aiSketch(){
+ const p=readForm(),l=LK[p.letter];
+ F('aiSketch').disabled=true;F('skMsg').textContent='Claude กำลังร่างภาพ… (ราว 30 วินาที)';
+ const prompt=`วาดภาพประกอบหนังสือแบบลายเส้นดินสอ (pencil sketch) เป็น SVG ชิ้นเดียว
+เรื่อง: ${p.title||l.en} — ${lines(p.story).join(' ')||l.def}
+แนวคิด: ${l.en} (${l.def})
+ข้อกำหนด: viewBox="0 0 400 300", พื้นหลังโปร่งใส, ใช้เฉพาะเส้น stroke สีเทาเข้ม #2f3236 กว้าง 1.2–2 แบบ stroke-linecap round, แรเงาด้วยเส้นทแยงบาง ๆ (hatching) ไม่ใช้สีอื่น ไม่มีตัวอักษร
+ใส่ <filter> feTurbulence + feDisplacementMap (scale 2–3) เพื่อให้เส้นสั่นเหมือนดินสอ วาดเป็นสัญลักษณ์อุปมา 1 อย่างที่สื่อความหมาย เรียบง่าย ไม่ใช่ภาพคนเหมือนจริง
+ตอบเฉพาะโค้ด <svg>…</svg> เท่านั้น`;
+ try{const r=await sample(prompt,{modelTier:'complex'}),svg=cleanSvg(r&&r.text);
+  if(!svg){F('skMsg').textContent='ภาพที่ได้ใช้ไม่ได้ ลองกดอีกครั้ง'}else{draft.sketchImg='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);updPrev();F('skMsg').textContent='ได้ภาพแล้ว — กดภาพในคลังเพื่อกลับไปใช้ภาพสำเร็จรูป'}}
+ catch(e){F('skMsg').textContent=e&&e.code==='rate_limited'?'ใช้งานถี่เกินไป ลองใหม่อีกสักครู่':'วาดไม่สำเร็จ ลองอีกครั้ง';if(e&&e.code==='not_granted')F('aiSketch').hidden=true}
+ F('aiSketch').disabled=false}
+function loadImg(file){
+ if(!file)return;const url=URL.createObjectURL(file),im=new Image();
+ im.onload=()=>{const k=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+  const x=c.getContext('2d');x.filter='grayscale(1)';x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);
+  draft.sketchImg=c.toDataURL('image/jpeg',.72);updPrev();F('skMsg').textContent='ใช้ภาพวาดของคุณแล้ว ('+Math.round(draft.sketchImg.length/1024)+' KB)'};
+ im.onerror=()=>{F('skMsg').textContent='เปิดไฟล์ภาพนี้ไม่ได้'};im.src=url}
+
+/* ---------- journal ---------- */
+let assets=null,jFiles=[],dls=null;
+const noteImgs=n=>[...(n.imgs||[]).filter(id=>/^[\w-]+$/.test(id)).map(id=>'/_blob/'+id),...(n.imgData||[]).filter(u=>/^data:image\/jpeg;base64,/.test(u))];
+function shrink(file,max,q){return new Promise((ok,no)=>{const url=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);c.toBlob(b=>b?ok(b):no(new Error('แปลงรูปไม่ได้')),'image/jpeg',q)};im.onerror=()=>{URL.revokeObjectURL(url);no(new Error('เปิดรูปนี้ไม่ได้'))};im.src=url})}
+const blobToData=b=>new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(b)});
+function renderThumbs(){$('#jThumbs').innerHTML=jFiles.map((f,i)=>`<div class="th"><img src="${f.url}" alt="รูปที่จะแนบ ${i+1}"><button type="button" class="x" data-jx="${i}">ลบ</button></div>`).join('')}
+function renderJournal(){
+ const ns=[...NOTES].sort((a,b)=>b.created-a.created);
+ $('#jlist').innerHTML=ns.length?ns.map(n=>`<div class="jcard"><time>${esc(fmtD(n.created))}${n.letter&&LK[n.letter]?' · อักษร '+esc(LK[n.letter].ch+' '+LK[n.letter].en):''}</time>${n.text?`<p>${esc(n.text)}</p>`:''}${noteImgs(n).length?`<div class="thumbs">${noteImgs(n).map(u=>`<button type="button" class="th" data-lb="${esc(u)}"><img src="${esc(u)}" alt="รูปแนบ" loading="lazy"></button>`).join('')}</div>`:''}<div class="row"><button class="btn" data-mk="${esc(n.id)}">เกลาเป็นหน้าหนังสือ</button>${noteImgs(n).length&&sample?`<button class="btn" data-ocr="${esc(n.id)}">ให้ Claude อ่านข้อความในรูป</button>`:''}<button class="btn d" data-rn="${esc(n.id)}">ลบ</button></div><div class="hint" data-om="${esc(n.id)}"></div></div>`).join(''):'<div class="empty">ยังไม่มีบันทึก — เริ่มวันนี้ 3 บรรทัดก็พอ</div>';
+ noteOpts()}
+
+/* ---------- ideas ---------- */
+function renderIdeas(){
+ $('#ifilter').innerHTML=[['all','ทุกอักษร'],...LET.slice(1).map(l=>[l.k,l.ch+' '+l.en])].map(([k,n])=>`<button data-if="${k}" aria-pressed="${ifilt===k}">${esc(n)}</button>`).join('');
+ const cards=[];for(const l of LET.slice(1)){if(ifilt!=='all'&&ifilt!==l.k)continue;for(const a of ARENAS){const it=a.it[l.pos],done=PAGES.some(p=>p.letter===l.k&&p.dim===a.k);
+  cards.push(`<div class="icard${done?' done':''}"><span class="a">${esc(l.ch+' · '+l.en)} × ${esc(a.n)}</span><h4>${esc(a.k[0]==='d'?it[0]:it[1])}</h4><p>${esc(a.k[0]==='d'?it[1]:'มุมมองระดับ '+it[0])}</p><p class="note">${esc(l.q)}</p><button class="btn${done?'':' p'}" data-idea="${l.k}|${a.k}">${done?'เขียนแล้ว — เขียนอีกมุม':'เขียนหน้านี้'}</button></div>`)}}
+ $('#igrid').innerHTML=cards.join('')}
+
+/* ---------- routing ---------- */
+const VIEWS=['book','write','journal','ideas','guide'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'book';
+ for(const x of VIEWS)$('#v-'+x).hidden=x!==v;
+ for(const a of document.querySelectorAll('.tabs a'))a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v);
+ if(v==='write')updPrev()}
+function renderAll(){renderHead();renderBook();renderJournal();renderIdeas();if(!$('#v-write').hidden)updPrev()}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.f){filt=filt===t.dataset.f?null:t.dataset.f;cur=null;location.hash='book';renderAll()}
+ else if('clear' in t.dataset){filt=null;renderAll()}
+ else if(t.dataset.p){cur=t.dataset.p;renderBook();$('#reader').scrollIntoView({block:'start'})}
+ else if(t.dataset.go){const all=sorted(),list=filt?all.filter(p=>p.letter===filt):[{id:'cover'},...all],p=list[+t.dataset.go];if(p){cur=p.id;renderBook()}}
+ else if(t.dataset.edit){const p=PAGES.find(x=>x.id===t.dataset.edit);if(p){loadForm(p);location.hash='write'}}
+ else if(t.id==='cvEdit'){openCover()}
+ else if(t.id==='dlMd'){backup(t)}
+ else if(t.id==='copyMd'){navigator.clipboard.writeText(bookMd()).then(()=>{t.textContent='คัดลอกแล้ว'},()=>{t.textContent='คัดลอกไม่ได้'})}
+ else if(t.dataset.sk){delete draft.sketchImg;draft.sketch=t.dataset.sk;updPrev()}
+ else if(t.dataset.mk){const n=NOTES.find(x=>x.id===t.dataset.mk);if(n){loadForm({letter:n.letter||'T1',raw:n.text,noteId:n.id});location.hash='write'}}
+ else if(t.dataset.rn){const id=t.dataset.rn;ask('ลบบันทึกนี้?',async()=>{const n=NOTES.find(x=>x.id===id);await rm('notes',id);if(assets&&n&&n.imgs)for(const a of n.imgs){try{await assets.delete(a)}catch(e){}}})}
+ else if(t.dataset.jx){const f=jFiles.splice(+t.dataset.jx,1)[0];if(f)URL.revokeObjectURL(f.url);renderThumbs()}
+ else if(t.dataset.lb){$('#lbImg').src=t.dataset.lb;$('#lb').hidden=false;$('#lbClose').focus()}
+ else if(t.dataset.ocr){ocr(t.dataset.ocr,t)}
+ else if(t.dataset.if){ifilt=t.dataset.if;renderIdeas()}
+ else if(t.dataset.idea){const [lk,dk]=t.dataset.idea.split('|');loadForm({letter:lk,dim:dk});location.hash='write'}
+});
+$('#rand').onclick=()=>{const opts=[];for(const l of LET.slice(1))for(const a of ARENAS)if((ifilt==='all'||ifilt===l.k)&&!PAGES.some(p=>p.letter===l.k&&p.dim===a.k))opts.push([l.k,a.k]);
+ if(!opts.length)return;const [lk,dk]=opts[Math.floor(Math.random()*opts.length)];loadForm({letter:lk,dim:dk});location.hash='write'};
+$('#ed').addEventListener('input',e=>{if(e.target.id!=='fImg')updPrev()});
+$('#ed').addEventListener('submit',async e=>{e.preventDefault();const p=readForm();
+ if(!p.title){F('saveMsg').textContent='ใส่ชื่อเรื่องก่อนบันทึก';F('fTitle').focus();return}
+ const now=Date.now(),o={...p,id:editId||uid(),created:p.created||now,updated:now};if(!o.sketch&&!o.sketchImg)o.sketch=(LK[o.letter]||LET[1]).sk;delete o.sample;
+ F('saveMsg').textContent='กำลังบันทึก…';
+ try{await put('pages',o);editId=o.id;draft=o;cur=o.id;F('edDel').hidden=false;F('edTitle').textContent='แก้ไขหน้า';F('saveMsg').textContent='บันทึกแล้ว '+new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})}
+ catch(err){F('saveMsg').textContent='บันทึกไม่สำเร็จ: '+(err&&err.message||'ลองอีกครั้ง')}});
+F('edNew').onclick=()=>loadForm({letter:F('fLetter').value});
+F('edDel').onclick=()=>{const id=editId;ask('ลบหน้านี้?',async()=>{await rm('pages',id);loadForm({});location.hash='book'})};
+F('fromNote').onchange=e=>{const n=NOTES.find(x=>x.id===e.target.value);if(n){F('fRaw').value=n.text;if(n.letter)F('fLetter').value=n.letter;updPrev()}e.target.value=''};
+F('fImg').onchange=e=>{loadImg(e.target.files[0]);e.target.value=''};
+F('aiDraft').onclick=aiDraft;F('aiSketch').onclick=aiSketch;
+$('#jImg').onchange=async e=>{const fs=[...e.target.files];e.target.value='';
+ for(const f of fs){if(jFiles.length>=6){$('#jMsg').textContent='แนบได้สูงสุด 6 รูปต่อบันทึก';break}
+  try{const b=await shrink(f,assets?1800:1000,assets?.85:.7);jFiles.push({blob:b,url:URL.createObjectURL(b)})}catch(err){$('#jMsg').textContent=err.message}}
+ renderThumbs()};
+$('#jf').addEventListener('submit',async e=>{e.preventDefault();const t=$('#jText').value.trim();if(!t&&!jFiles.length){$('#jMsg').textContent='เขียนอย่างน้อย 1 บรรทัด หรือแนบรูป';return}
+ const btn=e.submitter;if(btn)btn.disabled=true;
+ try{const note={id:uid(),text:t,letter:$('#jLetter').value,created:Date.now()};
+  if(jFiles.length){if(assets){note.imgs=[];for(let i=0;i<jFiles.length;i++){$('#jMsg').textContent=`กำลังอัปโหลดรูป ${i+1}/${jFiles.length}…`;const r=await assets.upload(jFiles[i].blob);note.imgs.push(r.id)}}
+   else note.imgData=await Promise.all(jFiles.map(f=>blobToData(f.blob)))}
+  await put('notes',note);jFiles.forEach(f=>URL.revokeObjectURL(f.url));jFiles=[];renderThumbs();$('#jText').value='';$('#jMsg').textContent='บันทึกแล้ว วันนี้นับแล้ว'}
+ catch(err){$('#jMsg').textContent='บันทึกไม่สำเร็จ: '+(err&&err.message||'ลองอีกครั้ง')}
+ if(btn)btn.disabled=false});
+async function ocr(id,btn){const n=NOTES.find(x=>x.id===id);if(!n)return;const m=document.querySelector(`[data-om="${CSS.escape(id)}"]`);
+ btn.disabled=true;if(m)m.textContent='Claude กำลังอ่านข้อความในรูป…';
+ try{const lim=await sample.limits().catch(()=>null);if(lim&&!lim.images)throw new Error('ส่งรูปให้ Claude อ่านไม่ได้ในตอนนี้');
+  const blobs=await Promise.all(noteImgs(n).map(u=>fetch(u).then(r=>r.blob())));
+  const r=await sample('ถอดข้อความภาษาไทยและภาษาอังกฤษจากรูปที่แนบมา ตามที่เขียนหรือพิมพ์ไว้ทุกคำ เรียงตามลำดับรูป ไม่สรุป ไม่แต่งเติม คำที่อ่านไม่ออกให้ใส่ [อ่านไม่ออก] ตอบเฉพาะข้อความที่ถอดได้',{images:blobs});
+  const txt=(r&&r.text||'').trim();if(!txt)throw new Error('ไม่พบข้อความในรูป');
+  await put('notes',{...n,text:(n.text?n.text+'\n\n':'')+'[ข้อความจากรูป]\n'+txt});const m2=document.querySelector(`[data-om="${CSS.escape(id)}"]`);if(m2)m2.textContent='เพิ่มข้อความจากรูปลงในบันทึกแล้ว — ตรวจทานคำที่อาจอ่านผิด'}
+ catch(err){const m2=document.querySelector(`[data-om="${CSS.escape(id)}"]`);if(m2)m2.textContent=err&&err.code==='rate_limited'?'ใช้งานถี่เกินไป ลองใหม่อีกสักครู่':'อ่านไม่สำเร็จ: '+(err&&err.message||'ลองอีกครั้ง')}
+ btn.disabled=false}
+F('cved').addEventListener('input',e=>{if(e.target.id!=='cvImg')readCover()});
+F('cvCancel').onclick=closeCover;
+F('cvDefault').onclick=()=>{cvDraft={...COVER0};for(const[k,id]of Object.entries(CVF))F(id).value=cvDraft[k];$('#reader').innerHTML=coverHTML(cvDraft);F('cvMsg').textContent='คืนค่าเริ่มต้นแล้ว กดบันทึกเพื่อใช้'};
+F('cvImgReset').onclick=()=>{cvDraft.img='';cvDraft.imgData='';$('#reader').innerHTML=coverHTML(cvDraft);F('cvImgMsg').textContent='กลับไปใช้ภาพวาดเดิมแล้ว'};
+F('cvImg').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{F('cvImgMsg').textContent='กำลังเตรียมภาพ…';const keepPng=/png|webp/.test(f.type);
+  const b=await new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');if(!keepPng){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(r=>r?ok(r):no(new Error('แปลงภาพไม่ได้')),keepPng?'image/png':'image/jpeg',.88)};im.onerror=()=>no(new Error('เปิดภาพนี้ไม่ได้'));im.src=u});
+  if(assets){F('cvImgMsg').textContent='กำลังอัปโหลด…';const r=await assets.upload(b);cvDraft.img=r.id;cvDraft.imgData=''}
+  else{cvDraft.imgData=await blobToData(b);cvDraft.img=''}
+  $('#reader').innerHTML=coverHTML(cvDraft);F('cvImgMsg').textContent='ใส่ภาพแล้ว — กดบันทึกหน้าปกเพื่อใช้'}
+ catch(err){F('cvImgMsg').textContent='ใส่ภาพไม่สำเร็จ: '+(err&&err.message||'')}};
+F('cved').addEventListener('submit',async e=>{e.preventDefault();readCover();const o={...cvDraft,id:'cover',updated:Date.now()};
+ F('cvMsg').textContent='กำลังบันทึก…';
+ try{if(db)await db.collection('meta').doc('cover').set(o);else LS.set('toc_cover',[o]);COVER={...COVER0,...o};closeCover();renderHead()}
+ catch(err){F('cvMsg').textContent='บันทึกไม่สำเร็จ: '+(err&&err.message||'ลองอีกครั้ง')}});
+$('#lbClose').onclick=()=>{$('#lb').hidden=true};
+$('#lb').onclick=e=>{if(e.target.id==='lb')$('#lb').hidden=true};
+let onOk=null;
+function ask(t,fn){$('#dlgT').textContent=t;onOk=fn;$('#dlg').hidden=false;$('#dlgNo').focus()}
+$('#dlgNo').onclick=()=>{$('#dlg').hidden=true};
+$('#dlgOk').onclick=async()=>{$('#dlg').hidden=true;try{onOk&&await onOk()}catch(e){}};
+addEventListener('keydown',e=>{if(e.key==='Escape'){$('#dlg').hidden=true;$('#lb').hidden=true}});
+addEventListener('hashchange',route);
+
+{const lc=LS.get('toc_cover')[0];if(lc)COVER={...COVER0,...lc}}
+fillSelects();loadForm({letter:'T1'});route();renderAll();
+
+/* ---------- capabilities ---------- */
+(async()=>{
+ try{
+  db=await claude.use('db');
+  if(db){
+   $('#mode').textContent='กำลังโหลดหนังสือ…';
+   const timer=setTimeout(()=>{$('#mode').textContent='โหลดช้ากว่าปกติ — ข้อมูลจะแสดงเมื่อเชื่อมต่อได้'},10000);
+   db.collection('pages').onSnapshot(s=>{clearTimeout(timer);PAGES=rowsOf(s);$('#mode').textContent='บันทึกบน claude.ai — เปิดเครื่องไหนก็เขียนต่อได้';renderAll()},err=>{clearTimeout(timer);$('#mode').textContent='เชื่อมต่อที่เก็บข้อมูลไม่ได้: '+(err&&err.message||'')});
+   db.collection('notes').onSnapshot(s=>{NOTES=rowsOf(s);renderAll()},()=>{});
+   db.collection('meta').onSnapshot(s=>{const c=rowsOf(s).find(x=>x.id==='cover');COVER={...COVER0,...(c||{})};if(!cvDraft)renderBook()},()=>{});
+  }else $('#mode').textContent='โหมดออฟไลน์: บันทึกไว้ในเบราว์เซอร์นี้เท่านั้น';
+ }catch(e){db=null;$('#mode').textContent='โหมดออฟไลน์: บันทึกไว้ในเบราว์เซอร์นี้เท่านั้น'}
+ try{sample=await claude.use('sample');if(sample){F('aiDraft').hidden=false;F('aiSketch').hidden=false;renderJournal()}}catch(e){}
+ try{assets=await claude.use('assets')}catch(e){assets=null}
+ try{dls=await claude.use('downloads');if(dls)renderBook()}catch(e){dls=null}
+})();
+}
+</script>
+</body>
+</html>
